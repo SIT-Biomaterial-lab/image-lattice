@@ -80,6 +80,7 @@ npm run dev
 | `npm test` | テスト（Vitest）を1回実行 |
 | `npm run test:watch` | ファイル変更を監視してテスト |
 | `npm run test:coverage` | カバレッジつきでテスト（基準を下回ると失敗） |
+| `npm run test:e2e` | 実ブラウザでの E2E テスト（Playwright） |
 | `npm run lint` | Biome による lint とフォーマットのチェック |
 | `npm run lint:fix` | lint とフォーマットを自動修正 |
 | `npm run tsc` | 型チェック |
@@ -88,12 +89,25 @@ npm run dev
 
 カバレッジの基準（行・文・関数 95%、分岐 80%）は `vitest.config.ts` にあり、CI でも確認します。jsdom には canvas の実装がないため、描画のテストは `src/components/__tests__/__mock__/mockCanvas.ts` の偽のコンテキストで描画命令（どこに何を描いたか）を記録して検証しています。
 
+### E2E テスト
+
+`e2e/` に Playwright のテストがあります。本番と同じビルド結果を Chromium で開き、画像の追加、並べ替え、ラベル、行数と列数の変更、PNG の書き出しまでを実際に操作して確かめます。書き出した PNG はデコードして、画像の位置と色を画素単位で検証します。
+
+初回だけブラウザのインストールが必要です。
+
+```bash
+npx playwright install chromium
+npm run test:e2e
+```
+
+テスト用の画像は `e2e/fixtures.ts` が実行時に生成するので、画像ファイルはリポジトリに置いていません。操作を見ながら確認したいときは `npm run test:e2e:ui` を使います。
+
 ## ブランチ運用とデプロイ
 
 - `develop`: 開発用のブランチです。作業ブランチを `develop` から切り、Pull Request を `develop` に出します。
 - `main`: 公開用のブランチです。`develop` から Pull Request でマージします。
 - `main` に push されると、GitHub Actions（`.github/workflows/deploy-pages.yml`）が自動でビルドし、GitHub Pages に公開します。`main` へのマージはそのまま公開になるので注意してください。
-- `main` と `develop` への push と Pull Request では、lint・フォーマット・型チェック・テストが CI で実行されます。Pull Request を出す前に `npm run lint`、`npm run tsc`、`npm test` を手元で通しておくとスムーズです。
+- `main` と `develop` への push と Pull Request では、lint・フォーマット・型チェック・テスト・E2E テストが CI で実行されます。Pull Request を出す前に `npm run lint`、`npm run tsc`、`npm test` を手元で通しておくとスムーズです。
 - 依存パッケージの更新は Dependabot が月に1回 `develop` 宛ての Pull Request を作ります。
 
 ## 注意点 / 改善案
