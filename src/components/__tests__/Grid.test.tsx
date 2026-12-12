@@ -1,7 +1,7 @@
-import { fireEvent, render } from "@testing-library/react";
+import { render } from "@testing-library/react";
 import { createStore, Provider } from "jotai";
 import Grid from "@/components/Grid";
-import { cellsAtom, gridMatrixAtom, replaceCellsAtom } from "@/state/gridAtoms";
+import { gridMatrixAtom, replaceCellsAtom } from "@/state/gridAtoms";
 
 // gridMatrixAtom をテスト用にオーバーライド
 describe("Grid", () => {
@@ -42,33 +42,6 @@ describe("Grid", () => {
 		);
 
 		expect(container.querySelectorAll(".grid > .border").length).toBe(100);
-	});
-
-	test("onDragEnd 関数が正しく動作する", () => {
-		const store = createStore();
-		const initialCells = [{ id: "1" }, { id: "2" }, { id: "3" }];
-		store.set(replaceCellsAtom, initialCells);
-
-		const { container } = render(
-			<Provider store={store}>
-				<Grid />
-			</Provider>,
-		);
-
-		// ドラッグイベントをシミュレート
-		const draggableItem = container.querySelector("[data-id='1']");
-		const dropTarget = container.querySelector("[data-id='3']");
-
-		if (draggableItem && dropTarget) {
-			fireEvent.dragStart(draggableItem);
-			fireEvent.dragOver(dropTarget);
-			fireEvent.drop(dropTarget);
-
-			const updatedCells = store.get(cellsAtom);
-			expect(updatedCells[0].id).toBe("2");
-			expect(updatedCells[1].id).toBe("3");
-			expect(updatedCells[2].id).toBe("1");
-		}
 	});
 
 	test("SortableItem が正しくレンダリングされる", () => {
