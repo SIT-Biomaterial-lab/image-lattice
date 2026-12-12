@@ -197,27 +197,25 @@ describe("NumericInput (整数モード)", () => {
 		expect(onChange).toHaveBeenCalledWith(-3);
 	});
 
-	test.each([
-		"Period",
-		"NumpadDecimal",
-		"Comma",
-		"KeyE",
-	])("%s キーを無効にする", (code) => {
-		const { input } = setup({ integer: true });
-		const ev = createEvent.keyDown(input, { code });
-		fireEvent(input, ev);
-		expect(ev.defaultPrevented).toBe(true);
-	});
+	test.each(["Period", "NumpadDecimal", "Comma", "KeyE"])(
+		"%s キーを無効にする",
+		(code) => {
+			const { input } = setup({ integer: true });
+			const ev = createEvent.keyDown(input, { code });
+			fireEvent(input, ev);
+			expect(ev.defaultPrevented).toBe(true);
+		},
+	);
 
-	test.each([
-		"Minus",
-		"NumpadSubtract",
-	])("rejectNegative では %s キーを無効にする", (code) => {
-		const { input } = setup({ integer: true, rejectNegative: true });
-		const ev = createEvent.keyDown(input, { code });
-		fireEvent(input, ev);
-		expect(ev.defaultPrevented).toBe(true);
-	});
+	test.each(["Minus", "NumpadSubtract"])(
+		"rejectNegative では %s キーを無効にする",
+		(code) => {
+			const { input } = setup({ integer: true, rejectNegative: true });
+			const ev = createEvent.keyDown(input, { code });
+			fireEvent(input, ev);
+			expect(ev.defaultPrevented).toBe(true);
+		},
+	);
 
 	test("負の数を許すならマイナスキーは有効", () => {
 		const { input } = setup({ integer: true });
