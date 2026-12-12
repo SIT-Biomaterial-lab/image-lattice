@@ -174,22 +174,20 @@ describe("Cell (画像のあるセル)", () => {
 		expect(store.get(cellsAtom)[0].label).toBe("");
 	});
 
-	test.each([
-		"numeric",
-		"alpha",
-		"upper-alpha",
-		"none",
-	] as const)("採番が %s のときはラベルを編集できない", (strategy) => {
-		const store = createStore();
-		store.set(gridMatrixAtom, [[img("a")]]);
-		store.set(numberingStrategyAtom, strategy);
-		render(
-			<Provider store={store}>
-				<Cell i={0} id="a" />
-			</Provider>,
-		);
-		expect(screen.getByDisplayValue("a")).toBeDisabled();
-	});
+	test.each(["numeric", "alpha", "upper-alpha", "none"] as const)(
+		"採番が %s のときはラベルを編集できない",
+		(strategy) => {
+			const store = createStore();
+			store.set(gridMatrixAtom, [[img("a")]]);
+			store.set(numberingStrategyAtom, strategy);
+			render(
+				<Provider store={store}>
+					<Cell i={0} id="a" />
+				</Provider>,
+			);
+			expect(screen.getByDisplayValue("a")).toBeDisabled();
+		},
+	);
 
 	test("採番が user のときはラベルを編集できる", () => {
 		setup([[img("a")]]);

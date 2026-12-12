@@ -72,18 +72,18 @@ npm run dev
 
 ### よく使うコマンド
 
-| コマンド | 内容 |
-| --- | --- |
-| `npm run dev` | 開発サーバを起動 |
-| `npm run build` | プロダクションビルド（`dist/` に出力） |
-| `npm run preview` | ビルド結果をローカルで確認 |
-| `npm test` | テスト（Vitest）を1回実行 |
-| `npm run test:watch` | ファイル変更を監視してテスト |
+| コマンド                | 内容                                         |
+| ----------------------- | -------------------------------------------- |
+| `npm run dev`           | 開発サーバを起動                             |
+| `npm run build`         | プロダクションビルド（`dist/` に出力）       |
+| `npm run preview`       | ビルド結果をローカルで確認                   |
+| `npm test`              | テスト（Vitest）を1回実行                    |
+| `npm run test:watch`    | ファイル変更を監視してテスト                 |
 | `npm run test:coverage` | カバレッジつきでテスト（基準を下回ると失敗） |
-| `npm run test:e2e` | 実ブラウザでの E2E テスト（Playwright） |
-| `npm run lint` | Biome による lint とフォーマットのチェック |
-| `npm run lint:fix` | lint とフォーマットを自動修正 |
-| `npm run tsc` | 型チェック |
+| `npm run test:e2e`      | 実ブラウザでの E2E テスト（Playwright）      |
+| `npm run lint`          | Biome による lint とフォーマットのチェック   |
+| `npm run lint:fix`      | lint とフォーマットを自動修正                |
+| `npm run tsc`           | 型チェック                                   |
 
 テストファイルは `src/**/__tests__/*.test.tsx` に置きます。
 
