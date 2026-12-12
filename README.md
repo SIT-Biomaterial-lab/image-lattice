@@ -46,33 +46,53 @@ Image Lattice は、ブラウザ上で画像を格子（グリッド）に配置
 3. ラベルを編集したり、セル同士をドラッグして並べ替え
 4. Export ダイアログから PNG を生成・ダウンロード
 
+## 公開先
+
+https://sit-biomaterial-lab.github.io/image-lattice/
+
+インストール不要で、ブラウザで開けばそのまま使えます。画像はブラウザ内だけで処理され、サーバーには送信されません。
+
 ## 開発 / ビルド / テスト
 
-依存関係をインストールして開発サーバを起動する:
+### 必要なもの
+
+- Node.js 22 以上（`.nvmrc` にバージョンを書いてあります。nvm などを使っている場合は `nvm use` で揃います）
+- npm（Node.js に同梱）
+
+### セットアップ
 
 ```bash
-npm install
+git clone https://github.com/SIT-Biomaterial-lab/image-lattice.git
+cd image-lattice
+npm ci
 npm run dev
 ```
 
-プロダクションビルド:
+`npm run dev` で表示される URL（通常は http://localhost:5173 ）をブラウザで開きます。
 
-```bash
-npm run build
-npm run preview
-```
+### よく使うコマンド
 
-テスト (Vitest) の使用例:
+| コマンド | 内容 |
+| --- | --- |
+| `npm run dev` | 開発サーバを起動 |
+| `npm run build` | プロダクションビルド（`dist/` に出力） |
+| `npm run preview` | ビルド結果をローカルで確認 |
+| `npm test` | テスト（Vitest）を1回実行 |
+| `npm run test:watch` | ファイル変更を監視してテスト |
+| `npm run test:coverage` | カバレッジつきでテスト |
+| `npm run lint` | Biome による lint とフォーマットのチェック |
+| `npm run lint:fix` | lint とフォーマットを自動修正 |
+| `npm run tsc` | 型チェック |
 
-- devDependencies に `vitest`, `@testing-library/react`, `@testing-library/jest-dom`, `jsdom` を追加します。
-- テストを実行するには:
+テストファイルは `src/**/__tests__/*.test.tsx` に置きます。
 
-```bash
-npm run test
-npm run test:watch
-```
+## ブランチ運用とデプロイ
 
-テストファイルは `src/**/__tests__/*.test.tsx` のように配置し、DOM API が必要な場合は `jsdom` 環境を利用してください。`src/setupTests.ts` に `@testing-library/jest-dom` を import しておくと便利です。
+- `develop`: 開発用のブランチです。作業ブランチを `develop` から切り、Pull Request を `develop` に出します。
+- `main`: 公開用のブランチです。`develop` から Pull Request でマージします。
+- `main` に push されると、GitHub Actions（`.github/workflows/deploy-pages.yml`）が自動でビルドし、GitHub Pages に公開します。`main` へのマージはそのまま公開になるので注意してください。
+- `main` と `develop` への push と Pull Request では、lint・フォーマット・型チェック・テストが CI で実行されます。Pull Request を出す前に `npm run lint`、`npm run tsc`、`npm test` を手元で通しておくとスムーズです。
+- 依存パッケージの更新は Dependabot が月に1回 `develop` 宛ての Pull Request を作ります。
 
 ## 注意点 / 改善案
 
