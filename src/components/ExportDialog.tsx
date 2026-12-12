@@ -37,14 +37,14 @@ export default function ExportDialog() {
 		<Dialog>
 			<DialogTrigger asChild>
 				<Button type="button" disabled={!hasAnyImage} className="w-full">
-					Export
+					書き出し
 				</Button>
 			</DialogTrigger>
 			<DialogContent>
 				<DialogHeader>
-					<DialogTitle>Export preview</DialogTitle>
+					<DialogTitle>書き出しプレビュー</DialogTitle>
 					<DialogDescription>
-						Preview the generated image and download as PNG.
+						生成される画像を確認し、PNG としてダウンロードできます。
 					</DialogDescription>
 				</DialogHeader>
 
@@ -65,10 +65,10 @@ export default function ExportDialog() {
 				<DialogFooter>
 					<div className="flex gap-2">
 						<Button type="button" onClick={handleDownload}>
-							Download PNG
+							PNG をダウンロード
 						</Button>
 						<DialogClose asChild>
-							<Button variant="ghost">Close</Button>
+							<Button variant="ghost">閉じる</Button>
 						</DialogClose>
 					</div>
 				</DialogFooter>

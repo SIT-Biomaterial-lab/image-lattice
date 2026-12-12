@@ -25,13 +25,13 @@ test.beforeEach(async ({ page }) => {
 
 test.describe("PNG の書き出し (ラベルなし)", () => {
 	test.beforeEach(async ({ page }) => {
-		await choose(page, "Type:", "None");
+		await choose(page, "種類:", "なし");
 	});
 
 	test("lattice.png という名前で、画像を gap を挟んで並べる", async ({
 		page,
 	}) => {
-		await setNumber(page, "Gap:", 20);
+		await setNumber(page, "間隔:", 20);
 		await selectFiles(page, 0, [
 			solidPng("a.png", 200, 150, RED),
 			solidPng("b.png", 200, 150, GREEN),
@@ -53,7 +53,7 @@ test.describe("PNG の書き出し (ラベルなし)", () => {
 	test("2 行 2 列で、列幅と行高はいちばん大きい画像に合わせ、左上に寄せる", async ({
 		page,
 	}) => {
-		await setNumber(page, "Gap:", 10);
+		await setNumber(page, "間隔:", 10);
 		await selectFiles(page, 0, [
 			solidPng("a.png", 100, 50, RED),
 			solidPng("b.png", 200, 80, GREEN),
@@ -84,8 +84,8 @@ test.describe("PNG の書き出し (ラベルなし)", () => {
 	});
 
 	test("空のセルの場所は空けたまま書き出す", async ({ page }) => {
-		await setNumber(page, "Gap:", 10);
-		await setNumber(page, "Cols:", 3);
+		await setNumber(page, "間隔:", 10);
+		await setNumber(page, "列数:", 3);
 		await selectFiles(page, 0, solidPng("a.png", 100, 100, RED));
 		await selectFiles(page, 2, solidPng("c.png", 100, 100, BLUE));
 		await expect(cells(page).nth(2).locator("img")).toBeVisible();
@@ -99,7 +99,7 @@ test.describe("PNG の書き出し (ラベルなし)", () => {
 	});
 
 	test("gap を 0 にすると画像が隙間なく並ぶ", async ({ page }) => {
-		await setNumber(page, "Gap:", 0);
+		await setNumber(page, "間隔:", 0);
 		await selectFiles(page, 0, [
 			solidPng("a.png", 100, 100, RED),
 			solidPng("b.png", 100, 100, GREEN),
@@ -112,7 +112,7 @@ test.describe("PNG の書き出し (ラベルなし)", () => {
 	});
 
 	test("並べ替えた順で書き出す", async ({ page }) => {
-		await setNumber(page, "Gap:", 0);
+		await setNumber(page, "間隔:", 0);
 		await selectFiles(page, 0, [
 			solidPng("a.png", 100, 100, RED),
 			solidPng("b.png", 100, 100, GREEN),
@@ -126,7 +126,7 @@ test.describe("PNG の書き出し (ラベルなし)", () => {
 	});
 
 	test("TIFF を読み込み、同じ色で書き出す", async ({ page }) => {
-		await setNumber(page, "Gap:", 0);
+		await setNumber(page, "間隔:", 0);
 		await selectFiles(page, 0, solidTiff("scan.tif", 120, 90, BLUE));
 		const img = cells(page).nth(0).locator("img");
 		await expect(img).toBeVisible();
@@ -147,17 +147,17 @@ test.describe("PNG の書き出し (ラベルあり)", () => {
 	const LABEL_BAND = FONT + 6;
 
 	test.beforeEach(async ({ page }) => {
-		await setNumber(page, "Font size:", FONT);
-		await setNumber(page, "Gap:", 0);
+		await setNumber(page, "文字サイズ:", FONT);
+		await setNumber(page, "間隔:", 0);
 		await selectFiles(page, 0, solidPng("a.png", 300, 200, RED));
 		await expect(cells(page).nth(0).locator("img")).toBeVisible();
 		await setLabel(page, 0, "AB");
 	});
 
-	test("Overlay: 画像の左上に白い背景つきでラベルを重ねる", async ({
+	test("画像に重ねる: 画像の左上に白い背景つきでラベルを重ねる", async ({
 		page,
 	}) => {
-		await choose(page, "Position:", "Overlay");
+		await choose(page, "位置:", "画像に重ねる");
 		const png = await exportPng(page);
 		// ラベルを重ねるだけなので大きさは画像のまま
 		expect([png.width, png.height]).toEqual([300, 200]);
@@ -174,10 +174,10 @@ test.describe("PNG の書き出し (ラベルあり)", () => {
 		expect(png.pixel(250, 150)).toEqual(opaque(RED));
 	});
 
-	test("Above: ラベルの分だけ高さが増え、画像は下にずれる", async ({
+	test("画像の上: ラベルの分だけ高さが増え、画像は下にずれる", async ({
 		page,
 	}) => {
-		await choose(page, "Position:", "Above image");
+		await choose(page, "位置:", "画像の上");
 		const png = await exportPng(page);
 		expect([png.width, png.height]).toEqual([300, 200 + LABEL_BAND]);
 		// 上の帯にラベルの文字、その下に画像
@@ -189,8 +189,8 @@ test.describe("PNG の書き出し (ラベルあり)", () => {
 		expect(png.pixel(299, 200 + LABEL_BAND - 1)).toEqual(opaque(RED));
 	});
 
-	test("Below: 画像の下にラベルの帯が付く", async ({ page }) => {
-		await choose(page, "Position:", "Below image");
+	test("画像の下: 画像の下にラベルの帯が付く", async ({ page }) => {
+		await choose(page, "位置:", "画像の下");
 		const png = await exportPng(page);
 		expect([png.width, png.height]).toEqual([300, 200 + LABEL_BAND]);
 		expect(png.pixel(0, 0)).toEqual(opaque(RED));
@@ -202,23 +202,23 @@ test.describe("PNG の書き出し (ラベルあり)", () => {
 	});
 
 	test("ラベルを空にすると何も重ねない", async ({ page }) => {
-		await choose(page, "Position:", "Overlay");
+		await choose(page, "位置:", "画像に重ねる");
 		await setLabel(page, 0, "");
 		const png = await exportPng(page);
 		expect(png.pixel(5, 5)).toEqual(opaque(RED));
 		expect(png.count({ x: 0, y: 0, w: 300, h: 200 }, isDark)).toBe(0);
 	});
 
-	test("Type を None にするとラベルを描かない", async ({ page }) => {
-		await choose(page, "Position:", "Overlay");
-		await choose(page, "Type:", "None");
+	test("種類を「なし」にするとラベルを描かない", async ({ page }) => {
+		await choose(page, "位置:", "画像に重ねる");
+		await choose(page, "種類:", "なし");
 		const png = await exportPng(page);
 		expect(png.pixel(5, 5)).toEqual(opaque(RED));
 	});
 
 	test("自動採番でもラベルが描かれる", async ({ page }) => {
-		await choose(page, "Position:", "Overlay");
-		await choose(page, "Type:", "1,2,3,...");
+		await choose(page, "位置:", "画像に重ねる");
+		await choose(page, "種類:", "1,2,3,...");
 		const png = await exportPng(page);
 		expect(png.pixel(5, 5)).toEqual(WHITE);
 		expect(
@@ -228,14 +228,14 @@ test.describe("PNG の書き出し (ラベルあり)", () => {
 });
 
 test.describe("書き出しダイアログ", () => {
-	test("プレビューを表示し、Close で閉じる", async ({ page }) => {
+	test("プレビューを表示し、「閉じる」で閉じる", async ({ page }) => {
 		await selectFiles(page, 0, solidPng("a.png", 200, 150, RED));
 		await expect(cells(page).nth(0).locator("img")).toBeVisible();
-		await page.getByRole("button", { name: "Export", exact: true }).click();
+		await page.getByRole("button", { name: "書き出し", exact: true }).click();
 		const dialog = page.getByRole("dialog");
-		await expect(dialog).toContainText("Export preview");
+		await expect(dialog).toContainText("書き出しプレビュー");
 		await expect(dialog.locator("canvas:visible")).toHaveCount(1);
-		await dialog.getByRole("button", { name: "Close" }).first().click();
+		await dialog.getByRole("button", { name: "閉じる" }).first().click();
 		await expect(dialog).toBeHidden();
 	});
 });

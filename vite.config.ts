@@ -7,6 +7,9 @@ export default defineConfig({
 	base: "./",
 	plugins: [tailwindcss()],
 	build: {
+		// フォントは文字の範囲ごとに細かく分かれている。小さいファイルを CSS に
+		// 埋め込むと CSS が大きくなるので、必要な分だけ別ファイルで読み込ませる
+		assetsInlineLimit: 0,
 		rollupOptions: {
 			onwarn(warning, defaultHandler) {
 				if (

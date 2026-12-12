@@ -39,15 +39,15 @@ describe("App", () => {
 		expect(
 			screen.getByRole("heading", { name: "Image Lattice" }),
 		).toBeInTheDocument();
-		expect(screen.getAllByText("Select File")).toHaveLength(2);
-		expect(screen.getByText("Settings")).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "Export" })).toBeDisabled();
+		expect(screen.getAllByText("ファイルを選択")).toHaveLength(2);
+		expect(screen.getByText("設定")).toBeInTheDocument();
+		expect(screen.getByRole("button", { name: "書き出し" })).toBeDisabled();
 	});
 
 	test("グリッドの外にファイルをドロップすると、空のセルに入り行が増える", async () => {
 		const { store } = setup();
 		const dropZone = screen
-			.getByText("Settings")
+			.getByText("設定")
 			.closest(".flex.grow") as HTMLElement;
 		fireEvent.drop(dropZone, {
 			dataTransfer: { files: [file("1.png"), file("2.png"), file("3.png")] },
@@ -62,18 +62,18 @@ describe("App", () => {
 		);
 		expect(store.get(rowsAtom)).toBe(2);
 		expect(screen.getByAltText("1.png")).toBeInTheDocument();
-		expect(screen.getByRole("button", { name: "Export" })).toBeEnabled();
+		expect(screen.getByRole("button", { name: "書き出し" })).toBeEnabled();
 	});
 
 	test("ドロップ領域は dragover の既定動作を止める", () => {
 		setup();
 		const dropZone = screen
-			.getByText("Settings")
+			.getByText("設定")
 			.closest(".flex.grow") as HTMLElement;
 		expect(fireEvent.dragOver(dropZone)).toBe(false);
 	});
 
-	test("画像を入れて削除すると、Export がまた押せなくなる", async () => {
+	test("画像を入れて削除すると、「書き出し」がまた押せなくなる", async () => {
 		const { store } = setup();
 		const input = document.querySelector(
 			"input[type=file]",
@@ -82,19 +82,19 @@ describe("App", () => {
 		await waitFor(() =>
 			expect(screen.getByAltText("a.png")).toBeInTheDocument(),
 		);
-		expect(screen.getByRole("button", { name: "Export" })).toBeEnabled();
-		fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+		expect(screen.getByRole("button", { name: "書き出し" })).toBeEnabled();
+		fireEvent.click(screen.getByRole("button", { name: "削除" }));
 		await waitFor(() =>
-			expect(screen.getByRole("button", { name: "Export" })).toBeDisabled(),
+			expect(screen.getByRole("button", { name: "書き出し" })).toBeDisabled(),
 		);
 		expect(store.get(cellsAtom).every((c) => !c.src)).toBe(true);
 	});
 
 	test("設定で行数を増やすとグリッドのセルが増える", () => {
 		setup();
-		const rows = screen.getByLabelText("Rows:");
+		const rows = screen.getByLabelText("行数:");
 		fireEvent.change(rows, { target: { value: "3" } });
 		fireEvent.blur(rows);
-		expect(screen.getAllByText("Select File")).toHaveLength(6);
+		expect(screen.getAllByText("ファイルを選択")).toHaveLength(6);
 	});
 });

@@ -44,19 +44,19 @@ const setup = (matrix: CellItem[][]) => {
 };
 
 describe("ExportDialog", () => {
-	test("画像がなければ Export ボタンは押せない", () => {
+	test("画像がなければ 「書き出し」ボタンは押せない", () => {
 		setup([[{ id: "a" }, { id: "b" }]]);
-		expect(screen.getByRole("button", { name: "Export" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: "書き出し" })).toBeDisabled();
 	});
 
-	test("Export を押すとプレビューつきのダイアログが開く", async () => {
+	test("「書き出し」を押すとプレビューつきのダイアログが開く", async () => {
 		setup([[img("a"), { id: "b" }]]);
 		expect(screen.queryByRole("dialog")).toBeNull();
-		fireEvent.click(screen.getByRole("button", { name: "Export" }));
+		fireEvent.click(screen.getByRole("button", { name: "書き出し" }));
 		const dialog = await screen.findByRole("dialog");
-		expect(dialog).toHaveTextContent("Export preview");
+		expect(dialog).toHaveTextContent("書き出しプレビュー");
 		expect(
-			screen.getByRole("button", { name: "Download PNG" }),
+			screen.getByRole("button", { name: "PNG をダウンロード" }),
 		).toBeInTheDocument();
 		// プレビュー用と書き出し用の両方が描画される
 		await waitFor(() =>
@@ -66,9 +66,9 @@ describe("ExportDialog", () => {
 		);
 	});
 
-	test("Download PNG で lattice.png をダウンロードし、URL を解放する", async () => {
+	test("PNG をダウンロード で lattice.png をダウンロードし、URL を解放する", async () => {
 		setup([[img("a"), { id: "b" }]]);
-		fireEvent.click(screen.getByRole("button", { name: "Export" }));
+		fireEvent.click(screen.getByRole("button", { name: "書き出し" }));
 		await screen.findByRole("dialog");
 
 		const clicked: { href: string; download: string }[] = [];
@@ -78,7 +78,7 @@ describe("ExportDialog", () => {
 			clicked.push({ href: this.href, download: this.download });
 		});
 
-		fireEvent.click(screen.getByRole("button", { name: "Download PNG" }));
+		fireEvent.click(screen.getByRole("button", { name: "PNG をダウンロード" }));
 
 		await waitFor(() => expect(clicked).toHaveLength(1));
 		expect(clicked[0]).toEqual({
@@ -92,11 +92,11 @@ describe("ExportDialog", () => {
 		expect(document.querySelector("a[download]")).toBeNull();
 	});
 
-	test("Close でダイアログが閉じる", async () => {
+	test("「閉じる」でダイアログが閉じる", async () => {
 		setup([[img("a")]]);
-		fireEvent.click(screen.getByRole("button", { name: "Export" }));
+		fireEvent.click(screen.getByRole("button", { name: "書き出し" }));
 		await screen.findByRole("dialog");
-		fireEvent.click(screen.getAllByRole("button", { name: "Close" })[0]);
+		fireEvent.click(screen.getAllByRole("button", { name: "閉じる" })[0]);
 		await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
 	});
 });
