@@ -66,13 +66,15 @@ describe("Cell (空のセル)", () => {
 		expect(input.multiple).toBe(true);
 	});
 
-	test("Select File を押すとファイル選択が開く", () => {
+	test("ファイルを選択 を押すとファイル選択が開く", () => {
 		const { container } = setup([[empty("a")]]);
 		const input = container.querySelector(
 			"input[type=file]",
 		) as HTMLInputElement;
 		const click = vi.spyOn(input, "click").mockImplementation(() => {});
-		fireEvent.pointerDown(screen.getByRole("button", { name: "Select File" }));
+		fireEvent.pointerDown(
+			screen.getByRole("button", { name: "ファイルを選択" }),
+		);
 		expect(click).toHaveBeenCalledTimes(1);
 	});
 
@@ -194,9 +196,9 @@ describe("Cell (画像のあるセル)", () => {
 		expect(screen.getByDisplayValue("a")).toBeEnabled();
 	});
 
-	test("Delete で画像を消し、URL を解放する", async () => {
+	test("「削除」で画像を消し、URL を解放する", async () => {
 		const { store } = setup([[img("a"), img("b")]]);
-		fireEvent.click(screen.getByRole("button", { name: "Delete" }));
+		fireEvent.click(screen.getByRole("button", { name: "削除" }));
 		expect(revokeObjectUrlIfNeeded).toHaveBeenCalledWith("blob:a");
 		const cells = store.get(cellsAtom);
 		expect(cells[0].src).toBeUndefined();
@@ -208,7 +210,7 @@ describe("Cell (画像のあるセル)", () => {
 		expect(screen.getByAltText("a.png")).toHaveAttribute("draggable", "false");
 	});
 
-	test("ラベル入力と Delete の pointerdown は親に伝播させない (並べ替えが始まらない)", () => {
+	test("ラベル入力と「削除」の pointerdown は親に伝播させない (並べ替えが始まらない)", () => {
 		const parentPointerDown = vi.fn();
 		const store = createStore();
 		store.set(gridMatrixAtom, [[img("a")]]);
@@ -220,7 +222,7 @@ describe("Cell (画像のあるセル)", () => {
 			</div>,
 		);
 		fireEvent.pointerDown(screen.getByDisplayValue("a"));
-		fireEvent.pointerDown(screen.getByRole("button", { name: "Delete" }));
+		fireEvent.pointerDown(screen.getByRole("button", { name: "削除" }));
 		expect(parentPointerDown).not.toHaveBeenCalled();
 		// 画像そのものはつかんで並べ替えられる
 		fireEvent.pointerDown(screen.getByAltText("a.png"));
@@ -242,6 +244,6 @@ describe("Cell (存在しない id)", () => {
 				<Cell i={0} id="missing" />
 			</Provider>,
 		);
-		expect(screen.getByText("Select File")).toBeInTheDocument();
+		expect(screen.getByText("ファイルを選択")).toBeInTheDocument();
 	});
 });

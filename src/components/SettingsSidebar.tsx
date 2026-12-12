@@ -94,18 +94,18 @@ export default function SettingsSidebar() {
 		<Sidebar side="right" collapsible="none" className="w-72 flex-none p-4">
 			<SidebarContent>
 				<SidebarHeader>
-					<h2 className="text-sm font-medium">Settings</h2>
+					<h2 className="text-sm font-medium">設定</h2>
 					<Separator />
 				</SidebarHeader>
 
 				<section className="flex flex-col gap-4 p-2">
 					{/* Grid group */}
 					<div>
-						<h3 className="text-sm font-medium mb-2">Grid</h3>
+						<h3 className="text-sm font-medium mb-2">グリッド</h3>
 						<div className="pl-4 flex flex-col gap-3">
 							<div className="flex gap-2">
 								<Label htmlFor="rows-input" className="flex items-center">
-									<div>Rows:</div>
+									<div>行数:</div>
 								</Label>
 								<NumericInput
 									id="rows-input"
@@ -121,7 +121,7 @@ export default function SettingsSidebar() {
 									defaultValue={1}
 								/>
 								<Label htmlFor="cols-input" className="flex items-center">
-									<div>Cols:</div>
+									<div>列数:</div>
 								</Label>
 								<NumericInput
 									id="cols-input"
@@ -140,7 +140,7 @@ export default function SettingsSidebar() {
 							</div>
 							<div className="flex gap-2">
 								<Label htmlFor="gap-input" className="flex items-center">
-									<div>Gap:</div>
+									<div>間隔:</div>
 								</Label>
 								<NumericInput
 									id="gap-input"
@@ -163,14 +163,14 @@ export default function SettingsSidebar() {
 
 					{/* Label group */}
 					<div>
-						<h3 className="text-sm font-medium mb-2">Label</h3>
+						<h3 className="text-sm font-medium mb-2">ラベル</h3>
 						<div className="pl-4 flex flex-col gap-3">
 							<div className="flex gap-2">
 								<Label
 									htmlFor="label-type-select"
 									className="flex items-center"
 								>
-									<div>Type:</div>
+									<div>種類:</div>
 								</Label>
 								<Select
 									value={numberingStrategy}
@@ -179,20 +179,20 @@ export default function SettingsSidebar() {
 									}
 								>
 									<SelectTrigger id="label-type-select" className="w-36">
-										<SelectValue placeholder="Label numbering" />
+										<SelectValue placeholder="ラベルの種類" />
 									</SelectTrigger>
 									<SelectContent>
-										<SelectItem value="user">User defined</SelectItem>
+										<SelectItem value="user">手入力</SelectItem>
 										<SelectItem value="numeric">1,2,3,...</SelectItem>
 										<SelectItem value="alpha">a,b,c,...</SelectItem>
 										<SelectItem value="upper-alpha">A,B,C,...</SelectItem>
-										<SelectItem value="none">None</SelectItem>
+										<SelectItem value="none">なし</SelectItem>
 									</SelectContent>
 								</Select>
 							</div>
 							<div className="flex gap-2">
 								<Label htmlFor="fontsize-input" className="flex items-center">
-									<div>Font size:</div>
+									<div>文字サイズ:</div>
 								</Label>
 								<NumericInput
 									id="fontsize-input"
@@ -214,19 +214,19 @@ export default function SettingsSidebar() {
 									htmlFor="label-mode-select"
 									className="flex items-center"
 								>
-									<div>Position:</div>
+									<div>位置:</div>
 								</Label>
 								<Select
 									value={labelMode}
 									onValueChange={(e) => setLabelMode(e as LabelMode)}
 								>
 									<SelectTrigger id="label-mode-select" className="w-36">
-										<SelectValue placeholder="Label mode" />
+										<SelectValue placeholder="ラベルの位置" />
 									</SelectTrigger>
 									<SelectContent>
-										<SelectItem value="overlay">Overlay</SelectItem>
-										<SelectItem value="below">Below image</SelectItem>
-										<SelectItem value="above">Above image</SelectItem>
+										<SelectItem value="overlay">画像に重ねる</SelectItem>
+										<SelectItem value="below">画像の下</SelectItem>
+										<SelectItem value="above">画像の上</SelectItem>
 									</SelectContent>
 								</Select>
 							</div>
@@ -235,7 +235,7 @@ export default function SettingsSidebar() {
 
 					<Separator className="my-2" />
 
-					{/* Export flow: open sheet to preview and download */}
+					{/* 書き出し: プレビューを開いてダウンロードする */}
 					<div className="flex gap-2">
 						<ExportDialog />
 					</div>

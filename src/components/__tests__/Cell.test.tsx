@@ -61,10 +61,10 @@ describe("Cell", () => {
 			expect(screen.getByAltText("a.png")).toBeInTheDocument(),
 		);
 		expect(screen.getByDisplayValue("a")).toBeInTheDocument();
-		expect(screen.getByText("Delete")).toBeInTheDocument();
+		expect(screen.getByText("削除")).toBeInTheDocument();
 	});
 
-	test("Delete ボタンを押すとセルがクリアされること", async () => {
+	test("「削除」ボタンを押すとセルがクリアされること", async () => {
 		const store = createStore();
 
 		const Initializer: React.FC = () => {
@@ -100,11 +100,11 @@ describe("Cell", () => {
 		await waitFor(() =>
 			expect(screen.getByAltText("a.png")).toBeInTheDocument(),
 		);
-		fireEvent.click(screen.getByText("Delete"));
+		fireEvent.click(screen.getByText("削除"));
 
 		await waitFor(() => {
 			expect(screen.queryByAltText("a.png")).toBeNull();
-			expect(screen.getByText("Select File")).toBeInTheDocument();
+			expect(screen.getByText("ファイルを選択")).toBeInTheDocument();
 		});
 	});
 
