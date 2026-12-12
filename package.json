@@ -12,7 +12,7 @@
 		"build": "vite build",
 		"preview": "vite preview",
 		"test": "vitest --run",
-		"test:coverage": "vitest --coverage",
+		"test:coverage": "vitest --run --coverage",
 		"test:watch": "vitest --watch",
 		"lint": "biome check",
 		"format": "biome format",

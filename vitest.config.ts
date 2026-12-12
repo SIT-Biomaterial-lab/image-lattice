@@ -20,7 +20,14 @@ export default defineConfig({
 				"src/**/__tests__/**",
 				"src/setupTests.ts",
 				"src/components/ui/**",
+				"src/main.tsx",
 			],
+			thresholds: {
+				statements: 95,
+				branches: 80,
+				functions: 95,
+				lines: 95,
+			},
 		},
 	},
 });

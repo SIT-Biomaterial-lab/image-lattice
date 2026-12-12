@@ -79,12 +79,14 @@ npm run dev
 | `npm run preview` | ビルド結果をローカルで確認 |
 | `npm test` | テスト（Vitest）を1回実行 |
 | `npm run test:watch` | ファイル変更を監視してテスト |
-| `npm run test:coverage` | カバレッジつきでテスト |
+| `npm run test:coverage` | カバレッジつきでテスト（基準を下回ると失敗） |
 | `npm run lint` | Biome による lint とフォーマットのチェック |
 | `npm run lint:fix` | lint とフォーマットを自動修正 |
 | `npm run tsc` | 型チェック |
 
 テストファイルは `src/**/__tests__/*.test.tsx` に置きます。
+
+カバレッジの基準（行・文・関数 95%、分岐 80%）は `vitest.config.ts` にあり、CI でも確認します。jsdom には canvas の実装がないため、描画のテストは `src/components/__tests__/__mock__/mockCanvas.ts` の偽のコンテキストで描画命令（どこに何を描いたか）を記録して検証しています。
 
 ## ブランチ運用とデプロイ
 
