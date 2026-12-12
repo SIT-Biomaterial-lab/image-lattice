@@ -1,4 +1,9 @@
-import type { DragEndEvent } from "@dnd-kit/core";
+import type {
+	Announcements,
+	DragEndEvent,
+	ScreenReaderInstructions,
+	UniqueIdentifier,
+} from "@dnd-kit/core";
 import {
 	closestCenter,
 	DndContext,
@@ -22,6 +27,31 @@ import {
 	replaceCellsAtom,
 	rowsAtom,
 } from "@/state/gridAtoms";
+
+// 読み上げソフト向けの案内 (dnd-kit の既定は英語)
+const screenReaderInstructions: ScreenReaderInstructions = {
+	draggable:
+		"セルを並べ替えるには、スペースキーでつかみます。矢印キーで移動し、もう一度スペースキーを押すと置けます。Esc キーで取り消します。",
+};
+
+export function buildAnnouncements(
+	positionOf: (id: UniqueIdentifier) => number,
+): Announcements {
+	const name = (id: UniqueIdentifier) => `セル ${positionOf(id)}`;
+	return {
+		onDragStart: ({ active }) => `${name(active.id)} をつかみました。`,
+		onDragOver: ({ active, over }) =>
+			over
+				? `${name(active.id)} を ${name(over.id)} の位置に動かしました。`
+				: `${name(active.id)} はどのセルの上にもありません。`,
+		onDragEnd: ({ active, over }) =>
+			over
+				? `${name(active.id)} を ${name(over.id)} の位置に置きました。`
+				: `${name(active.id)} を元の位置に戻しました。`,
+		onDragCancel: ({ active }) =>
+			`並べ替えを取り消しました。${name(active.id)} を元の位置に戻しました。`,
+	};
+}
 
 function SortableItem({ id, children }: { id: string; children: ReactNode }) {
 	const {
@@ -77,9 +107,14 @@ export default function Grid() {
 		replaceCells(moved);
 	};
 
+	const announcements = buildAnnouncements(
+		(id) => cells.findIndex((c) => c.id === String(id)) + 1,
+	);
+
 	return (
 		<DndContext
 			sensors={sensors}
+			accessibility={{ announcements, screenReaderInstructions }}
 			collisionDetection={closestCenter}
 			onDragEnd={onDragEnd}
 		>

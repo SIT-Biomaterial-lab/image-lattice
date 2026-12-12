@@ -90,12 +90,12 @@ export default function Cell({ i, id }: RenderCellProps) {
 						onPointerDown={(e) => e.stopPropagation()}
 						onClick={() => handleRemove(i)}
 					>
-						Delete
+						削除
 					</Button>
 				</div>
 			) : (
 				<div className="flex flex-col items-center gap-2">
-					<div className="text-sm font-medium">Drop image or</div>
+					<div className="text-sm font-medium">画像をドロップ、または</div>
 					<input
 						type="file"
 						onChange={(e: React.ChangeEvent<HTMLInputElement>) =>
@@ -115,7 +115,7 @@ export default function Cell({ i, id }: RenderCellProps) {
 							fileInputRef.current?.click();
 						}}
 					>
-						Select File
+						ファイルを選択
 					</Button>
 				</div>
 			)}

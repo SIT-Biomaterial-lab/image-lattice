@@ -66,48 +66,48 @@ describe("SettingsSidebar の数値入力", () => {
 			[empty("a"), empty("b"), empty("c")],
 			[empty("d"), empty("e"), empty("f")],
 		]);
-		expect(screen.getByLabelText("Rows:")).toHaveValue(2);
-		expect(screen.getByLabelText("Cols:")).toHaveValue(3);
-		expect(screen.getByLabelText("Gap:")).toHaveValue(10);
-		expect(screen.getByLabelText("Font size:")).toHaveValue(72);
+		expect(screen.getByLabelText("行数:")).toHaveValue(2);
+		expect(screen.getByLabelText("列数:")).toHaveValue(3);
+		expect(screen.getByLabelText("間隔:")).toHaveValue(10);
+		expect(screen.getByLabelText("文字サイズ:")).toHaveValue(72);
 	});
 
-	test("Rows と Cols を変えるとグリッドの大きさが変わる", () => {
+	test("行数と列数を変えるとグリッドの大きさが変わる", () => {
 		const { store, commit } = setup();
-		commit("Rows:", "3");
-		commit("Cols:", "4");
+		commit("行数:", "3");
+		commit("列数:", "4");
 		expect(store.get(rowsAtom)).toBe(3);
 		expect(store.get(colsAtom)).toBe(4);
 		expect(store.get(cellsAtom)).toHaveLength(12);
 	});
 
-	test("Rows は 1 から 10 の範囲に丸められる", () => {
+	test("行数は 1 から 10 の範囲に丸められる", () => {
 		const { store, commit } = setup();
-		commit("Rows:", "11");
+		commit("行数:", "11");
 		expect(store.get(rowsAtom)).toBe(10);
-		commit("Rows:", "0");
+		commit("行数:", "0");
 		expect(store.get(rowsAtom)).toBe(1);
 	});
 
-	test("Gap と Font size を変えると設定に反映される", () => {
+	test("間隔と文字サイズ を変えると設定に反映される", () => {
 		const { store, commit } = setup();
-		commit("Gap:", "25");
-		commit("Font size:", "36");
+		commit("間隔:", "25");
+		commit("文字サイズ:", "36");
 		expect(store.get(gapAtom)).toBe(25);
 		expect(store.get(fontSizeAtom)).toBe(36);
 	});
 
-	test("Gap と Font size は 0 を許す", () => {
+	test("間隔と文字サイズ は 0 を許す", () => {
 		const { store, commit } = setup();
-		commit("Gap:", "0");
-		commit("Font size:", "0");
+		commit("間隔:", "0");
+		commit("文字サイズ:", "0");
 		expect(store.get(gapAtom)).toBe(0);
 		expect(store.get(fontSizeAtom)).toBe(0);
 	});
 
 	test("設定は localStorage に保存される", () => {
 		const { commit } = setup();
-		commit("Gap:", "25");
+		commit("間隔:", "25");
 		expect(localStorage.getItem("gap")).toBe("25");
 	});
 });
@@ -124,14 +124,14 @@ describe("SettingsSidebar の確認ダイアログ", () => {
 			[img("a"), img("b")],
 			[empty("c"), empty("d")],
 		]);
-		commit("Rows:", "1");
+		commit("行数:", "1");
 		expect(screen.queryByText("グリッドの変更を確認")).toBeNull();
 		expect(store.get(rowsAtom)).toBe(1);
 	});
 
 	test("画像が消える変更では、消える枚数を示して確認する", () => {
 		const { store, commit } = twoByTwo();
-		commit("Rows:", "1");
+		commit("行数:", "1");
 		const dialog = screen.getByRole("dialog");
 		expect(within(dialog).getByText("グリッドの変更を確認")).toBeVisible();
 		expect(within(dialog).getByText("2")).toBeInTheDocument();
@@ -142,7 +142,7 @@ describe("SettingsSidebar の確認ダイアログ", () => {
 
 	test("「削除」で入りきらない画像を捨てて適用する", () => {
 		const { store, commit, ids } = twoByTwo();
-		commit("Rows:", "1");
+		commit("行数:", "1");
 		fireEvent.click(screen.getByRole("button", { name: "削除" }));
 		expect(store.get(rowsAtom)).toBe(1);
 		expect(store.get(colsAtom)).toBe(2);
@@ -152,7 +152,7 @@ describe("SettingsSidebar の確認ダイアログ", () => {
 
 	test("「画像を保持」で列を広げて全画像を残す", () => {
 		const { store, commit, ids } = twoByTwo();
-		commit("Rows:", "1");
+		commit("行数:", "1");
 		fireEvent.click(screen.getByRole("button", { name: "画像を保持" }));
 		expect(store.get(rowsAtom)).toBe(1);
 		expect(store.get(colsAtom)).toBe(4);
@@ -162,27 +162,27 @@ describe("SettingsSidebar の確認ダイアログ", () => {
 
 	test("「キャンセル」で何も変えず、入力欄を元の値に戻す", () => {
 		const { store, commit, ids } = twoByTwo();
-		commit("Rows:", "1");
+		commit("行数:", "1");
 		fireEvent.click(screen.getByRole("button", { name: "キャンセル" }));
 		expect(store.get(rowsAtom)).toBe(2);
 		expect(ids()).toEqual(["a", "b", "c", "d"]);
 		expect(screen.queryByRole("dialog")).toBeNull();
-		expect(screen.getByLabelText("Rows:")).toHaveValue(2);
+		expect(screen.getByLabelText("行数:")).toHaveValue(2);
 	});
 
 	test("Esc で閉じてもキャンセルと同じ扱いになる", async () => {
 		const user = userEvent.setup();
 		const { store, commit } = twoByTwo();
-		commit("Rows:", "1");
+		commit("行数:", "1");
 		await user.keyboard("{Escape}");
 		expect(screen.queryByRole("dialog")).toBeNull();
 		expect(store.get(rowsAtom)).toBe(2);
-		expect(screen.getByLabelText("Rows:")).toHaveValue(2);
+		expect(screen.getByLabelText("行数:")).toHaveValue(2);
 	});
 
 	test("列を減らすときは行を拡張する案内になり、保持すると行が増える", () => {
 		const { store, commit, ids } = twoByTwo();
-		commit("Cols:", "1");
+		commit("列数:", "1");
 		const dialog = screen.getByRole("dialog");
 		expect(dialog).toHaveTextContent("行を拡張し、画像を保持します");
 		fireEvent.click(screen.getByRole("button", { name: "画像を保持" }));
@@ -191,54 +191,54 @@ describe("SettingsSidebar の確認ダイアログ", () => {
 		expect(ids()).toEqual(["a", "b", "c", "d"]);
 	});
 
-	test("列の変更をキャンセルすると Cols の入力欄が元に戻る", () => {
+	test("列の変更をキャンセルすると 列数の入力欄が元に戻る", () => {
 		const { store, commit } = twoByTwo();
-		commit("Cols:", "1");
+		commit("列数:", "1");
 		fireEvent.click(screen.getByRole("button", { name: "キャンセル" }));
 		expect(store.get(colsAtom)).toBe(2);
-		expect(screen.getByLabelText("Cols:")).toHaveValue(2);
+		expect(screen.getByLabelText("列数:")).toHaveValue(2);
 	});
 });
 
 describe("SettingsSidebar の選択項目", () => {
-	test("Type を変えると採番方法が変わる", async () => {
+	test("種類を変えると採番方法が変わる", async () => {
 		const user = userEvent.setup();
 		const { store } = setup();
-		await user.click(screen.getByLabelText("Type:"));
+		await user.click(screen.getByLabelText("種類:"));
 		await user.click(screen.getByRole("option", { name: "A,B,C,..." }));
 		expect(store.get(numberingStrategyAtom)).toBe("upper-alpha");
 	});
 
-	test("Type の選択肢は 5 種類", async () => {
+	test("種類の選択肢は 5 種類", async () => {
 		const user = userEvent.setup();
 		setup();
-		await user.click(screen.getByLabelText("Type:"));
+		await user.click(screen.getByLabelText("種類:"));
 		expect(screen.getAllByRole("option").map((o) => o.textContent)).toEqual([
-			"User defined",
+			"手入力",
 			"1,2,3,...",
 			"a,b,c,...",
 			"A,B,C,...",
-			"None",
+			"なし",
 		]);
 	});
 
-	test("Position を変えるとラベルの位置が変わる", async () => {
+	test("位置を変えるとラベルの位置が変わる", async () => {
 		const user = userEvent.setup();
 		const { store } = setup();
-		await user.click(screen.getByLabelText("Position:"));
-		await user.click(screen.getByRole("option", { name: "Below image" }));
+		await user.click(screen.getByLabelText("位置:"));
+		await user.click(screen.getByRole("option", { name: "画像の下" }));
 		expect(store.get(labelModeAtom)).toBe("below");
 	});
 });
 
-describe("SettingsSidebar の Export ボタン", () => {
+describe("SettingsSidebar の「書き出し」ボタン", () => {
 	test("画像がなければ押せない", () => {
 		setup();
-		expect(screen.getByRole("button", { name: "Export" })).toBeDisabled();
+		expect(screen.getByRole("button", { name: "書き出し" })).toBeDisabled();
 	});
 
 	test("画像があれば押せる", () => {
 		setup([[img("a"), empty("b")]]);
-		expect(screen.getByRole("button", { name: "Export" })).toBeEnabled();
+		expect(screen.getByRole("button", { name: "書き出し" })).toBeEnabled();
 	});
 });

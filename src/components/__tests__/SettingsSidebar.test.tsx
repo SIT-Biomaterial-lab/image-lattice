@@ -17,6 +17,6 @@ describe("SettingsSidebar", () => {
 				<SettingsSidebar />
 			</SidebarProvider>,
 		);
-		expect(getByText("Settings"));
+		expect(getByText("設定"));
 	});
 });

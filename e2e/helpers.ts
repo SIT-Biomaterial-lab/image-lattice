@@ -11,7 +11,7 @@ export async function fileNames(page: Page): Promise<(string | null)[]> {
 	);
 }
 
-/** 「Select File」から選んだのと同じ経路でファイルを渡す */
+/** 「ファイルを選択」から選んだのと同じ経路でファイルを渡す */
 export async function selectFiles(
 	page: Page,
 	cellIndex: number,
@@ -62,6 +62,8 @@ export async function choose(page: Page, label: string, option: string) {
 	// 一覧が閉じきる前は他の要素への入力が効かないことがあるので、閉じるのを待つ
 	await expect(page.getByRole("listbox")).toBeHidden();
 	await expect(page.getByLabel(label)).toHaveText(option);
+	// 閉じた後、フォーカスが元のボタンに戻るまで待つ (戻る前に他へ入力すると取りこぼす)
+	await expect(page.getByLabel(label)).toBeFocused();
 }
 
 /** セルのラベルを書き換え、反映されたことを確かめる */
@@ -105,12 +107,12 @@ export type ExportedImage = {
 	) => number;
 };
 
-/** Export ダイアログから PNG をダウンロードし、画素を読めるようにして返す */
+/** 書き出しダイアログから PNG をダウンロードし、画素を読めるようにして返す */
 export async function exportPng(page: Page): Promise<ExportedImage> {
-	await page.getByRole("button", { name: "Export", exact: true }).click();
+	await page.getByRole("button", { name: "書き出し", exact: true }).click();
 	await expect(page.getByRole("dialog")).toBeVisible();
 	const downloadPromise = page.waitForEvent("download");
-	await page.getByRole("button", { name: "Download PNG" }).click();
+	await page.getByRole("button", { name: "PNG をダウンロード" }).click();
 	const download = await downloadPromise;
 	const stream = await download.createReadStream();
 	const chunks: Buffer[] = [];
@@ -137,7 +139,7 @@ export async function exportPng(page: Page): Promise<ExportedImage> {
 		return { width: bitmap.width, height: bitmap.height, rgba: btoa(binary) };
 	}, png.toString("base64"));
 
-	await page.getByRole("button", { name: "Close" }).first().click();
+	await page.getByRole("button", { name: "閉じる" }).first().click();
 	await expect(page.getByRole("dialog")).toBeHidden();
 
 	const rgba = Buffer.from(decoded.rgba, "base64");

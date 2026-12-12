@@ -2,7 +2,7 @@ import type { DragEndEvent } from "@dnd-kit/core";
 import { act, render } from "@testing-library/react";
 import { createStore, Provider } from "jotai";
 import { beforeEach, describe, expect, test, vi } from "vitest";
-import Grid from "@/components/Grid";
+import Grid, { buildAnnouncements } from "@/components/Grid";
 import {
 	cellsAtom,
 	colsAtom,
@@ -131,6 +131,47 @@ describe("Grid の表示", () => {
 		]);
 		expect(container.querySelector(".grid")).toHaveStyle(
 			"grid-template-columns: repeat(4, 1fr)",
+		);
+	});
+});
+
+describe("Grid の読み上げ案内", () => {
+	const positions: Record<string, number> = { a: 1, b: 2 };
+	const announcements = buildAnnouncements((id) => positions[String(id)]);
+	const arg = (active: string, over: string | null) =>
+		({
+			active: { id: active },
+			over: over === null ? null : { id: over },
+		}) as unknown as Parameters<typeof announcements.onDragEnd>[0];
+
+	test("つかむ、動かす、置く、取り消すを日本語で知らせる", () => {
+		expect(announcements.onDragStart(arg("a", null))).toBe(
+			"セル 1 をつかみました。",
+		);
+		expect(announcements.onDragOver(arg("a", "b"))).toBe(
+			"セル 1 を セル 2 の位置に動かしました。",
+		);
+		expect(announcements.onDragOver(arg("a", null))).toBe(
+			"セル 1 はどのセルの上にもありません。",
+		);
+		expect(announcements.onDragEnd(arg("a", "b"))).toBe(
+			"セル 1 を セル 2 の位置に置きました。",
+		);
+		expect(announcements.onDragEnd(arg("a", null))).toBe(
+			"セル 1 を元の位置に戻しました。",
+		);
+		expect(announcements.onDragCancel(arg("a", null))).toBe(
+			"並べ替えを取り消しました。セル 1 を元の位置に戻しました。",
+		);
+	});
+
+	test("画面には英語の案内を出さない", () => {
+		const { container } = setup([[img("a"), img("b")]]);
+		expect(container.ownerDocument.body.textContent).not.toMatch(
+			/draggable item|space bar/i,
+		);
+		expect(container.ownerDocument.body.textContent).toContain(
+			"スペースキーでつかみます",
 		);
 	});
 });

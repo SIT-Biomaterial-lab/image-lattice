@@ -17,9 +17,9 @@ export default function Header() {
 
 				<Dialog>
 					<DialogTrigger asChild>
-						<Button variant="ghost" size="sm" aria-label="Help">
+						<Button variant="ghost" size="sm" aria-label="ヘルプ">
 							<HelpCircle className="h-4 w-4" />
-							<span className="hidden sm:inline">Help</span>
+							<span className="hidden sm:inline">ヘルプ</span>
 						</Button>
 					</DialogTrigger>
 
@@ -36,7 +36,7 @@ export default function Header() {
 								<h3 className="font-medium">基本操作</h3>
 								<ul className="list-disc list-inside text-sm text-muted-foreground">
 									<li>
-										セルへ画像をドラッグ＆ドロップ、または「Select File」で追加
+										セルへ画像をドラッグ＆ドロップ、または「ファイルを選択」で追加
 									</li>
 									<li>画像下の入力でラベルを編集</li>
 									<li>セルをドラッグして順序を入れ替え</li>
