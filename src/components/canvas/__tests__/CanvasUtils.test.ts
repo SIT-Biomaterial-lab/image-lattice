@@ -44,22 +44,22 @@ describe("calculateDimensions", () => {
 		expect(rowHeights).toEqual([50]);
 	});
 
-	test.each([
-		"above",
-		"below",
-	])("%s ではラベルの分 (フォントサイズ + 6) だけ行高を増やす", (mode) => {
-		const { rowHeights } = calculateDimensions(
-			[fakeImg(100, 50), fakeImg(100, 60)],
-			1,
-			2,
-			[{ id: "a", label: "x" }, { id: "b" }],
-			0,
-			20,
-			mode,
-		);
-		// ラベルつきは 50 + 26 = 76、ラベルなしは 60。大きい方を採用
-		expect(rowHeights).toEqual([76]);
-	});
+	test.each(["above", "below"])(
+		"%s ではラベルの分 (フォントサイズ + 6) だけ行高を増やす",
+		(mode) => {
+			const { rowHeights } = calculateDimensions(
+				[fakeImg(100, 50), fakeImg(100, 60)],
+				1,
+				2,
+				[{ id: "a", label: "x" }, { id: "b" }],
+				0,
+				20,
+				mode,
+			);
+			// ラベルつきは 50 + 26 = 76、ラベルなしは 60。大きい方を採用
+			expect(rowHeights).toEqual([76]);
+		},
+	);
 
 	test("小数のフォントサイズは切り上げる", () => {
 		const { rowHeights } = calculateDimensions(
